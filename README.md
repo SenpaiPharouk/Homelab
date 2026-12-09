@@ -37,7 +37,6 @@ Through this homelab, I aim to:
 | Exploitation Framework | Metasploit |
 | Network Analysis | Wireshark |
 | Web Application Security | Burp Suite |
-| Wireless Security Auditing | Aircrack-ng |
 | Version Control | Git and GitHub |
 
 ## My Homelab Setup
