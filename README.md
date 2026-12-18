@@ -1,94 +1,132 @@
 # Cybersecurity Homelab
 
-Welcome to my **Cybersecurity Homelab** repository!
+A hands-on cybersecurity lab built with **Ubuntu, Oracle VirtualBox, Kali Linux, and Metasploitable 2**. This repository documents practical exercises, evidence, findings, and remediation recommendations as I develop skills relevant to security operations and cybersecurity analysis.
 
-This repository documents the process of building my personal cybersecurity lab, from preparing my Ubuntu host machine to configuring virtual machines, creating isolated networks, and performing hands-on security exercises.
+> **Lab scope:** All scanning and exploitation documented here was performed against my own deliberately vulnerable Metasploitable 2 virtual machine on an isolated VirtualBox internal network. No third-party systems were tested.
 
-I'm building this homelab to develop practical cybersecurity skills and document the projects I complete along the way. I'll be sharing what I build, the tools I use, the challenges I encounter, and how I troubleshoot and solve problems.
+## Objectives
 
-If you're also learning cybersecurity or building your own homelab, I hope my documentation can help you along the way.
+- Build and maintain an isolated virtual lab.
+- Practise network discovery, port scanning, and service enumeration.
+- Capture and analyse network traffic.
+- Identify and validate vulnerabilities in a controlled environment.
+- Document technical evidence, limitations, risk, and remediation.
+- Develop the investigation and reporting habits used in security operations.
 
-## What This Project Is About
+## Lab Environment
 
-The goal of this project is to create a safe, controlled environment where I can explore and practise cybersecurity concepts without targeting real-world systems.
-
-Through this homelab, I aim to:
-
-- Build a virtualised cybersecurity lab on my personal computer.
-- Install and configure Kali Linux as my attacker machine.
-- Deploy deliberately vulnerable virtual machines for practice (Metasploitable).
-- Configure isolated virtual networks for controlled testing.
-- Learn network scanning and reconnaissance using **Nmap**.
-- Explore vulnerability assessment and exploitation using **Metasploit**.
-- Analyse network traffic and packets using **Wireshark**.
-- Perform web application security testing using **Burp Suite**.
-- Explore wireless network security and auditing using **Aircrack-ng**.
-- Complete simulated penetration testing projects and document the findings.
-
-## Tools and Technologies
-
-| Component | Technology |
+| Component | Configuration |
 |---|---|
-| Host Operating System | Ubuntu Linux |
-| Virtualisation | Oracle VirtualBox |
-| Security Operating System | Kali Linux |
-| Target Machine | Metasploitable |
-| Network Scanning | Nmap |
-| Exploitation Framework | Metasploit |
-| Network Analysis | Wireshark |
-| Web Application Security | Burp Suite |
-| Version Control | Git and GitHub |
+| Host OS | Ubuntu Linux |
+| Hypervisor | Oracle VirtualBox |
+| Assessment VM | Kali Linux |
+| Target VM | Metasploitable 2 |
+| Virtual network | Internal Network: `pmat-internalnetwork` |
+| Kali lab address | `192.168.100.10/24` |
+| Metasploitable lab address | `192.168.100.20/24` |
 
-## My Homelab Setup
+The target network is isolated from my home network and the internet during testing. Kali was temporarily connected to NAT only after testing to upload project files; no scans were run while that adapter was enabled.
 
-**Host Machine**
+See [lab network configuration](network/network-configuration.md) and [virtual machine notes](virtual-machines/virtual-machines.md).
 
-- CPU: Intel Core i5-7300U (4 cores)
-- RAM: 7.13 GiB total
-- Storage: 126.90 GiB total
-- Filesystem: ext4
+## Projects
 
-**Virtual Machines**
+### 1. Network reconnaissance — Nmap
 
-- **Kali Linux:** My attacker machine, installed using the official Kali Linux installer ISO.
-- **Metasploitable:** My deliberately vulnerable target machine for practising security assessments.
+**Objective:** Discover the lab target, identify exposed ports and services, and record potential security issues.
 
-A network architecture diagram will be added to `docs/network-architecture.md` once the lab network has been configured.
+Work includes host discovery, default and full TCP port scans, service/version detection, and selected NSE checks.
+
+- [Nmap findings table](Nmap/report/findings-table.md)
+- [Lab setup and addressing](Nmap/doc/lab-setup.md)
+- [Lessons learned and limitations](Nmap/doc/lessons-learned.md)
+- [Nmap scan evidence](Nmap/Scans/)
+- [Nmap screenshots](Nmap/screenshots/)
+
+### 2. Network traffic analysis — Wireshark
+
+**Objective:** Inspect traffic generated in the lab and understand what network activity reveals to a defender.
+
+Work includes TCP communication, scan traffic, FTP and Telnet plaintext authentication, HTTP form submissions, and local network broadcasts.
+
+- [Wireshark project overview](Wireshark/README.md)
+- [Traffic analysis findings](Wireshark/report/findings.md)
+- [Capture files](Wireshark/captures/)
+- [Screenshots](Wireshark/screenshots/)
+
+**Evidence limitation:** The original packet captures were lost before being saved. The findings document identifies this limitation; packet-level evidence is being re-recorded. I will not present missing captures as available evidence.
+
+### 3. Controlled exploitation — Metasploit
+
+**Objective:** Validate a known vulnerability on the intentionally vulnerable lab target and document its impact and remediation.
+
+The exercise investigated the vsftpd 2.3.4 backdoor (CVE-2011-2523) on Metasploitable 2.
+
+- [Exploitation project overview](Exploitation/README.md)
+- [Exploitation findings and remediation](Exploitation/report/findings.md)
 
 ## Repository Structure
 
-The repository is organised to keep the project documentation clear and easy to navigate.
+```text
+.
+├── Nmap/
+│   ├── Scans/
+│   ├── doc/
+│   ├── report/
+│   └── screenshots/
+├── Wireshark/
+│   ├── captures/
+│   ├── docs/
+│   ├── report/
+│   └── screenshots/
+├── Exploitation/
+│   ├── docs/
+│   ├── media/
+│   └── report/
+├── network/
+├── virtual-machines/
+├── screenshots/
+└── README.md
+```
 
-- `docs/` — Network architecture, setup guides, and technical documentation.
-- `virtual-machines/` — Build and configuration records for each virtual machine.
-- `practical-labs/` — Hands-on exercises, organised into individual lab folders.
-- `screenshots/` — Screenshots supporting the documentation.
-- `scripts/` — Scripts and configuration files used in the lab.
-- `notes/` — Personal references, cheat sheets, and troubleshooting notes.
+## Tools and Technologies
 
-Each practical lab will follow a consistent documentation format:
+| Area | Tools |
+|---|---|
+| Virtualisation | Oracle VirtualBox |
+| Operating systems | Ubuntu, Kali Linux, Metasploitable 2 |
+| Network reconnaissance | Nmap |
+| Traffic analysis | Wireshark |
+| Exploitation validation | Metasploit |
+| Documentation and version control | Markdown, Git, GitHub |
 
-1. Objective
-2. Lab environment
-3. Tools and commands used
-4. Step-by-step procedure
-5. Findings and observations
-6. Lessons learned
+Tools such as **Burp Suite, Nessus, Wazuh, and Splunk** are part of my learning roadmap; they are not represented here as completed projects.
 
-## Security Disclaimer
+## What I Am Learning Next
 
-All practical exercises documented in this repository are intended for use within my own controlled lab environment.
+- Web application security testing with Burp Suite.
+- Vulnerability assessment and prioritisation.
+- Windows and Active Directory fundamentals.
+- SIEM monitoring and alert investigation with Wazuh.
+- Incident documentation and response workflows.
 
-The tools and techniques demonstrated here are for educational purposes only. Do not use them against systems, networks, or devices without proper ownership or explicit authorisation.
+## How I Document Each Exercise
 
-## About Me
+Where applicable, each project records:
 
-I'm **SenpaiPharouk**, a cybersecurity enthusiast documenting my journey into the world of cybersecurity through hands-on learning and practical projects.
+1. Objective and authorised scope.
+2. Lab environment and tools.
+3. Methodology and commands.
+4. Evidence and observations.
+5. Findings, severity rationale, and limitations.
+6. Recommended remediation and lessons learned.
 
-I'm learning, experimenting, making mistakes, solving problems, and sharing my progress openly.
+## Disclaimer
 
-**GitHub:** [@SenpaiPharouk](https://github.com/SenpaiPharouk)
+This repository is for education and defensive security learning. Only systems I own or have explicit permission to test are in scope. Do not use the techniques documented here against unauthorised systems.
 
 ---
 
-*Learning by doing. Building skills one lab at a time.*
+**GitHub:** [@SenpaiPharouk](https://github.com/SenpaiPharouk)
+
+*Learning by doing. Building practical security skills one lab at a time.*
