@@ -28,7 +28,7 @@ Both virtual machines are configured to communicate through a dedicated VirtualB
 
 This configuration keeps the lab machines on a private virtual network, separate from the normal home or campus network.
 
-See [Network Configuration](../network/network-configuration.md) for the detailed setup.
+See [Network Configuration](../Network-Configuration/network-configuration.md) for the detailed setup.
 
 ## 4. Network Adapter Notes
 
@@ -63,7 +63,7 @@ Metasploitable 2 is intentionally vulnerable. All scanning and exploitation acti
 
 ## 7. Related Documentation
 
-- [Network Configuration](../network/network-configuration.md)
-- [Nmap Network Reconnaissance](../Nmap/README.md)
-- [Wireshark Traffic Analysis](../Wireshark/README.md)
-- [Metasploit Exploitation](../Exploitation/README.md)
+- [Network Configuration](../Network-Configuration/network-configuration.md)
+- [Nmap Network Reconnaissance](../../01-Network-Security/Nmap/README.md)
+- [Wireshark Traffic Analysis](../../01-Network-Security/Wireshark/README.md)
+- [Metasploit Exploitation](../../02-Vulnerability-Assessment/Metasploit/README.md)

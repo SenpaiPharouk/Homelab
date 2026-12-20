@@ -27,7 +27,7 @@ A hands-on cybersecurity lab built with **Ubuntu, Oracle VirtualBox, Kali Linux,
 
 The target network is isolated from my home network and the internet during testing. Kali was temporarily connected to NAT only after testing to upload project files; no scans were run while that adapter was enabled.
 
-See [lab network configuration](network/network-configuration.md) and [virtual machine notes](virtual-machines/virtual-machines.md).
+See [lab network configuration](03-Security-Homelab/Network-Configuration/network-configuration.md) and [virtual machine notes](03-Security-Homelab/virtual-machines/virtual-machines.md).
 
 ## Projects
 
@@ -37,11 +37,11 @@ See [lab network configuration](network/network-configuration.md) and [virtual m
 
 Work includes host discovery, default and full TCP port scans, service/version detection, and selected NSE checks.
 
-- [Nmap findings table](Nmap/report/findings-table.md)
-- [Lab setup and addressing](Nmap/doc/lab-setup.md)
-- [Lessons learned and limitations](Nmap/doc/lessons-learned.md)
-- [Nmap scan evidence](Nmap/Scans/)
-- [Nmap screenshots](Nmap/screenshots/)
+- [Nmap findings table](01-Network-Security/Nmap/report/findings-table.md)
+- [Lab setup and addressing](01-Network-Security/Nmap/doc/lab-setup.md)
+- [Lessons learned and limitations](01-Network-Security/Nmap/doc/lessons-learned.md)
+- [Nmap scan evidence](01-Network-Security/Nmap/Scans/)
+- [Nmap screenshots](01-Network-Security/Nmap/screenshots/)
 
 ### 2. Network traffic analysis — Wireshark
 
@@ -49,10 +49,10 @@ Work includes host discovery, default and full TCP port scans, service/version d
 
 Work includes TCP communication, scan traffic, FTP and Telnet plaintext authentication, HTTP form submissions, and local network broadcasts.
 
-- [Wireshark project overview](Wireshark/README.md)
-- [Traffic analysis findings](Wireshark/report/findings.md)
-- [Capture files](Wireshark/captures/)
-- [Screenshots](Wireshark/screenshots/)
+- [Wireshark project overview](01-Network-Security/Wireshark/README.md)
+- [Traffic analysis findings](01-Network-Security/Wireshark/report/findings.md)
+- [Capture files](01-Network-Security/Wireshark/captures/)
+- [Screenshots](01-Network-Security/Wireshark/screenshots/)
 
 **Evidence limitation:** The original packet captures were lost before being saved. The findings document identifies this limitation; packet-level evidence is being re-recorded. I will not present missing captures as available evidence.
 
@@ -62,30 +62,40 @@ Work includes TCP communication, scan traffic, FTP and Telnet plaintext authenti
 
 The exercise investigated the vsftpd 2.3.4 backdoor (CVE-2011-2523) on Metasploitable 2.
 
-- [Exploitation project overview](Exploitation/README.md)
-- [Exploitation findings and remediation](Exploitation/report/findings.md)
+- [Exploitation project overview](02-Vulnerability-Assessment/Metasploit/README.md)
+- [Exploitation findings and remediation](02-Vulnerability-Assessment/Metasploit/report/findings.md)
 
 ## Repository Structure
 
 ```text
 .
-├── Nmap/
-│   ├── Scans/
-│   ├── doc/
-│   ├── report/
-│   └── screenshots/
-├── Wireshark/
-│   ├── captures/
-│   ├── docs/
-│   ├── report/
-│   └── screenshots/
-├── Exploitation/
-│   ├── docs/
-│   ├── media/
-│   └── report/
-├── network/
-├── virtual-machines/
-├── screenshots/
+├── 01-Network-Security/
+│   ├── Nmap/
+│   │   ├── Scans/
+│   │   ├── doc/
+│   │   ├── report/
+│   │   └── screenshots/
+│   └── Wireshark/
+│       ├── captures/
+│       ├── docs/
+│       ├── report/
+│       └── screenshots/
+├── 02-Vulnerability-Assessment/
+│   └── Metasploit/
+│       ├── docs/
+│       ├── media/
+│       ├── report/
+│       └── screenshots/
+├── 03-Security-Homelab/
+│   ├── host-system/
+│   │   └── screenshots/
+│   ├── Network-Configuration/
+│   ├── documentation/
+│   │   └── presentation/
+│   └── virtual-machines/
+│       ├── kali-linux/
+│       ├── metasploitable-2/
+│       └── screenshots/
 └── README.md
 ```
 
@@ -129,4 +139,4 @@ This repository is for education and defensive security learning. Only systems I
 
 **GitHub:** [@SenpaiPharouk](https://github.com/SenpaiPharouk)
 
-*Learning by doing. Building practical security skills one lab at a time.*
+*Documenting practical cybersecurity projects, investigations, and findings.*
